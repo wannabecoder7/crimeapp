@@ -1,10 +1,11 @@
 import pymysql
 import dbconfig
 
+# Connect to MySQL
 connection = pymysql.connect(
     host='localhost',
-    user=dbconfig.db_user,
-    passwd=dbconfig.db_password
+    user=dbconfig.db_user,      # should be "root"
+    passwd=dbconfig.db_password # your MySQL root password
 )
 
 try:
@@ -12,7 +13,7 @@ try:
         # Create database
         cursor.execute("CREATE DATABASE IF NOT EXISTS crimemap")
 
-        # Create table
+        # Create table inside the database
         sql = """
         CREATE TABLE IF NOT EXISTS crimemap.crimes (
             id INT NOT NULL AUTO_INCREMENT,
@@ -21,7 +22,6 @@ try:
             date DATETIME,
             category VARCHAR(50),
             description VARCHAR(1000),
-            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (id)
         )
         """
@@ -31,3 +31,5 @@ try:
 
 finally:
     connection.close()
+
+print("Database and table created successfully.")
